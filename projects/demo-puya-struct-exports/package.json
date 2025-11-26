@@ -14,7 +14,8 @@
     "npm": ">=9.0"
   },
   "dependencies": {
-    "@algorandfoundation/algorand-typescript": "^1.0.1"
+    "@algorandfoundation/algorand-typescript": "^1.0.1",
+    "@types/node": "^24.10.1"
   },
   "devDependencies": {
     "@algorandfoundation/algokit-client-generator": "^6.0.0",

@@ -1,0 +1,109 @@
+#pragma version 11
+#pragma typetrack false
+
+// @algorandfoundation/algorand-typescript/arc4/index.d.ts::Contract.approvalProgram() -> uint64:
+main:
+    intcblock 1 0 16
+    // smart_contracts/hello_world/contract.algo.ts:8
+    // export class HelloWorld extends Contract {
+    txn NumAppArgs
+    bz main___algots__.defaultCreate@5
+    pushbytes 0xcd922444 // method "hello((uint64,uint64)[])uint64"
+    txna ApplicationArgs 0
+    match main_hello_route@3
+    err
+
+main_hello_route@3:
+    // smart_contracts/hello_world/contract.algo.ts:9
+    // hello(test: TestInputStruct[]): uint64 {
+    txn OnCompletion
+    !
+    txn ApplicationID
+    &&
+    assert // OnCompletion must be NoOp && can only call when not creating
+    b hello
+
+main___algots__.defaultCreate@5:
+    // smart_contracts/hello_world/contract.algo.ts:8
+    // export class HelloWorld extends Contract {
+    txn OnCompletion
+    !
+    txn ApplicationID
+    !
+    &&
+    assert // OnCompletion must be NoOp && can only call when creating
+    intc_0 // 1
+    return
+
+
+// smart_contracts/hello_world/contract.algo.ts::HelloWorld.hello[routing]() -> void:
+hello:
+    // smart_contracts/hello_world/contract.algo.ts:9
+    // hello(test: TestInputStruct[]): uint64 {
+    txna ApplicationArgs 1
+    dupn 2
+    intc_1 // 0
+    extract_uint16 // on error: invalid array length header
+    dup
+    cover 2
+    intc_2 // 16
+    *
+    pushint 2 // 2
+    +
+    swap
+    len
+    ==
+    assert // invalid number of bytes for arc4.dynamic_array<smart_contracts/hello_world/contract.algo.ts::TestInputStruct>
+    // smart_contracts/hello_world/contract.algo.ts:10
+    // let sum: uint64 = 0
+    intc_1 // 0
+    // smart_contracts/hello_world/contract.algo.ts:11
+    // for (let i: uint64 = 0; i < test.length; i++) {
+    dup
+
+hello_while_top@2:
+    // smart_contracts/hello_world/contract.algo.ts:11
+    // for (let i: uint64 = 0; i < test.length; i++) {
+    dup
+    dig 3
+    <
+    bz hello_after_while@4
+    // smart_contracts/hello_world/contract.algo.ts:12
+    // sum += test[i].x + test[i].y
+    dig 3
+    extract 2 0
+    dig 1
+    dup
+    cover 2
+    intc_2 // 16
+    *
+    intc_2 // 16
+    extract3 // on error: index access is out of bounds
+    dup
+    intc_1 // 0
+    extract_uint64
+    swap
+    pushint 8 // 8
+    extract_uint64
+    +
+    dig 3
+    +
+    bury 3
+    // smart_contracts/hello_world/contract.algo.ts:11
+    // for (let i: uint64 = 0; i < test.length; i++) {
+    intc_0 // 1
+    +
+    bury 1
+    b hello_while_top@2
+
+hello_after_while@4:
+    // smart_contracts/hello_world/contract.algo.ts:9
+    // hello(test: TestInputStruct[]): uint64 {
+    dig 1
+    itob
+    pushbytes 0x151f7c75
+    swap
+    concat
+    log
+    intc_0 // 1
+    return

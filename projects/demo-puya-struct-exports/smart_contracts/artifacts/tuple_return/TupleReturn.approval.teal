@@ -1,0 +1,55 @@
+#pragma version 11
+#pragma typetrack false
+
+// @algorandfoundation/algorand-typescript/arc4/index.d.ts::Contract.approvalProgram() -> uint64:
+main:
+    // smart_contracts/tuple_return/contract.algo.ts:9
+    // export class TupleReturn extends Contract {
+    txn NumAppArgs
+    bz main___algots__.defaultCreate@5
+    pushbytes 0x98916597 // method "hello(string)(uint64,uint64)[]"
+    txna ApplicationArgs 0
+    match main_hello_route@3
+    err
+
+main_hello_route@3:
+    // smart_contracts/tuple_return/contract.algo.ts:10
+    // hello(name: string): TestInputStruct[] {
+    txn OnCompletion
+    !
+    txn ApplicationID
+    &&
+    assert // OnCompletion must be NoOp && can only call when not creating
+    b hello
+
+main___algots__.defaultCreate@5:
+    // smart_contracts/tuple_return/contract.algo.ts:9
+    // export class TupleReturn extends Contract {
+    txn OnCompletion
+    !
+    txn ApplicationID
+    !
+    &&
+    assert // OnCompletion must be NoOp && can only call when creating
+    pushint 1 // 1
+    return
+
+
+// smart_contracts/tuple_return/contract.algo.ts::TupleReturn.hello[routing]() -> void:
+hello:
+    // smart_contracts/tuple_return/contract.algo.ts:10
+    // hello(name: string): TestInputStruct[] {
+    txna ApplicationArgs 1
+    dup
+    pushint 0 // 0
+    extract_uint16 // on error: invalid array length header
+    pushint 2 // 2
+    +
+    swap
+    len
+    ==
+    assert // invalid number of bytes for arc4.dynamic_array<arc4.uint8>
+    pushbytes 0x151f7c7500020000000000000001000000000000000200000000000000030000000000000004
+    log
+    pushint 1 // 1
+    return
