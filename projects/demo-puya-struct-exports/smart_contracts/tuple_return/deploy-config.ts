@@ -30,5 +30,6 @@ export async function deploy() {
   })
 
   console.log(`Called method ${method}, got response: ${typeof ret} ${ret}`)
-  deepStrictEqual(ret, [{ x: 1, y: 2 }, { x: 3, y: 4 }])
+  // Called method hello, got response: object 1,2,3,4
+  deepStrictEqual(ret, [{ x: 1, y: 2 }, { x: 3, y: 4 }]) // fails
 }
